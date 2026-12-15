@@ -210,5 +210,5 @@ components/jetkvm_api/tests/test_api_reference.py --update
 
 ### Web UI only
 
-`createApiToken`, `getApiAccess`, `revokeApiToken`, `setApiAccessEnabled`, `setPersonControl`, `setUsbDebuggingState`, `setVideoStreamPaused`
+`createApiToken`, `getApiAccess`, `revokeApiToken`, `setApiAccessEnabled`, `setPersonControl`, `setUsbDebuggingState`, `setVideoStreamPaused`, `startCloudAdoption`
 <!-- methods:end -->
