@@ -1,4 +1,6 @@
 /build*/
+/result
+/result-*
 /frontend/jetkvm-ui/dist-p4/
 /artifacts/
 managed_components/

@@ -45,6 +45,31 @@ Both have a full-size HDMI input (TC358743, up to 1080p30 or 720p60), a 240×240
 
 ## Build and flash
 
+### Build with Nix
+
+On x86_64 Linux with Nix flakes enabled, build the firmware and its embedded
+web UI from the repository root:
+
+```sh
+nix build                   # Ethernet (also nix build .#ethernet)
+nix build .#wifi            # Wi-Fi
+nix build .#ui              # Device web UI only
+```
+
+Each command replaces the `result` symlink. Firmware builds contain
+`jetkvm-mini.bin` (application) and `jetkvm-mini-full.bin` (merged recovery
+image for offset 0). Use `-o result-wifi` to keep a separate Wi-Fi result.
+
+To check reproducibility, build each output once, then ask Nix to rebuild
+and compare it with the stored result:
+
+```sh
+nix build --no-link .#ui .#ethernet .#wifi
+nix build --no-link --rebuild .#ui .#ethernet .#wifi
+```
+
+### Build and flash with ESP-IDF
+
 Requires [ESP-IDF 6.0.2](https://docs.espressif.com/projects/esp-idf/en/v6.0.2/esp32p4/get-started/) and Node.js 22.
 
 Build the web UI:
